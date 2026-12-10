@@ -17,7 +17,7 @@
       - from: "swerebench/sweb.eval.x86_64.**"
         to: "swr.cn-east-3.myhuaweicloud.com/openyuanrong/swe-rebench/**:latest"
     image_mounts:
-      - image: swr.cn-east-3.myhuaweicloud.com/openyuanrong/jiuwenswarm-tool:20261120-0.2.6-v12
+      - image: swr.cn-east-3.myhuaweicloud.com/openyuanrong/jiuwenswarm-tool:20261126-0.2.6-v13
         mount_path: /opt/jiuwenswarm
     sandbox_kwargs:
       proxy_port: 38197
@@ -57,7 +57,7 @@
       - from: "swebench/**"
         to: "swr.cn-east-3.myhuaweicloud.com/openyuanrong/swe-bench-verified/**:v2"
     image_mounts:
-      - image: swr.cn-east-3.myhuaweicloud.com/openyuanrong/jiuwenswarm-tool:20261120-0.2.6-v12
+      - image: swr.cn-east-3.myhuaweicloud.com/openyuanrong/jiuwenswarm-tool:20261126-0.2.6-v13
         mount_path: /opt/jiuwenswarm
     sandbox_kwargs:
       proxy_port: 38197

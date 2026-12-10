@@ -40,9 +40,8 @@ cd "$PROJECT_DIR"
 echo "" | jiuwenswarm-init >/dev/null 2>&1 || true
 mkdir -p "$JWS_WS/logs"
 
-# Patch the generated config and the package template. Unlike v11 this leaves the
-# stock tool/skill/subagent surface alone; only these four settings change, so the
-# per-turn system prompt stays at its shipped size. -P keeps the cwd off sys.path,
+# Patch the generated config and the package template: the stock surface is kept,
+# only the image-modality probe is turned off. -P keeps the cwd off sys.path,
 # where a task repo could shadow one of the sidecar's own dependencies.
 "$TOOL_BIN/python3.12" -P - "$JWS_WS/config/config.yaml" <<'PY' || echo "[warn] config patch failed" >&2
 import importlib.util, os, sys
@@ -54,17 +53,6 @@ def patch(cfg):
     # null probes the endpoint with a synthetic image per (api_base, model_name);
     # that probe's image trajectory breaks the rollout.
     cfg["react"]["enable_read_image_multimodal"] = False
-    # The task loop forces sys.maxsize as the ReAct budget, so it must be off for
-    # max_iterations to mean anything.
-    cfg["react"]["enable_task_loop"] = False
-    cfg["react"]["max_iterations"] = 150
-    # Compression makes its own model calls, each a separate trajectory. Keeping
-    # every message in the protected tail leaves an empty span, so it never fires.
-    context_engine = cfg["react"]["context_engine_config"]
-    for key in ("current_round_compressor_config", "round_level_compressor_config"):
-        section = context_engine.get(key)
-        if isinstance(section, dict):
-            section["keep_recent_messages"] = 1_000_000_000
 
 yaml = YAML()
 yaml.preserve_quotes = True
